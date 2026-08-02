@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - HDRCrepuestos</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    
+    <!-- ==========================================
+         PANTALLA DE LOGIN
+         ========================================== -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🔧 <span>HDR</span>Crepuestos</h1>
+                <p>Panel de Administración</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="login-user">👤 Usuario</label>
+                    <input type="text" id="login-user" value="admin" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">🔒 Contraseña</label>
+                    <input type="password" id="login-pass" value="admin123" required>
+                </div>
+                <button type="submit" class="btn-login">Ingresar al Panel</button>
+                <p class="login-info">Usuario: admin / Contraseña: admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PANEL DE ADMINISTRACIÓN
+         ========================================== -->
+    <div id="admin-panel" class="admin-panel" style="display: none;">
+        
+        <!-- Encabezado -->
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <h1>🔧 <span>HDR</span>Crepuestos <small>| Panel de Administración</small></h1>
+                <div class="admin-header-actions">
+                    <span id="admin-user" class="admin-user">👤 admin</span>
+                    <button id="btn-logout" class="btn-logout">Cerrar Sesión</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido -->
+        <div class="admin-body">
+            
+            <!-- Barra de navegación -->
+            <nav class="admin-nav">
+                <button class="nav-btn active" data-tab="dashboard">📊 Dashboard</button>
+                <button class="nav-btn" data-tab="productos">📦 Productos</button>
+                <button class="nav-btn" data-tab="pedidos">📝 Pedidos</button>
+                <button class="nav-btn" data-tab="agregar">➕ Agregar Producto</button>
+            </nav>
+
+            <!-- ==========================================
+                 TAB: DASHBOARD
+                 ========================================== -->
+            <div id="tab-dashboard" class="tab-content active">
+                <h2>📊 Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-productos">0</div>
+                        <div class="stat-label">Total Productos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-pedidos">0</div>
+                        <div class="stat-label">Pedidos Realizados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-stock">0</div>
+                        <div class="stat-label">Unidades en Stock</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-ventas">$0</div>
+                        <div class="stat-label">Ventas Totales</div>
+                    </div>
+                </div>
+                <div class="dashboard-info">
+                    <h3>📋 Resumen</h3>
+                    <p>Bienvenido al panel de administración de HDRCrepuestos. Desde aquí puedes gestionar todos los productos, pedidos y configuraciones de tu marketplace.</p>
+                    <div style="margin-top: 15px; background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #f97316;">
+                        <strong>💡 Consejo:</strong> Para agregar un nuevo repuesto, ve a la pestaña "Agregar Producto".
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 TAB: PRODUCTOS
+                 ========================================== -->
+            <div id="tab-productos" class="tab-content">
+                <div class="tab-header">
+                    <h2>📦 Lista de Productos</h2>
+                    <button id="btn-ir-agregar" class="btn-agregar">➕ Agregar Producto</button>
+                </div>
+                <div class="table-container">
+                    <table id="tabla-productos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Emoji</th>
+                                <th>Nombre</th>
+                                <th>Precio</th>
+                                <th>Categoría</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-productos-body">
+                            <!-- Se llena con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 TAB: PEDIDOS
+                 ========================================== -->
+            <div id="tab-pedidos" class="tab-content">
+                <h2>📝 Historial de Pedidos</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N° Pedido</th>
+                                <th>Fecha</th>
+                                <th>Cliente</th>
+                                <th>Productos</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-pedidos-body">
+                            <!-- Se llena con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 TAB: AGREGAR PRODUCTO
+                 ========================================== -->
+            <div id="tab-agregar" class="tab-content">
+                <h2>➕ Agregar Nuevo Producto</h2>
+                <form id="form-agregar-producto" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-nombre">Nombre *</label>
+                            <input type="text" id="form-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-precio">Precio *</label>
+                            <input type="number" id="form-precio" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-categoria">Categoría *</label>
+                            <select id="form-categoria" required>
+                                <option value="Frenos">Frenos</option>
+                                <option value="Motor">Motor</option>
+                                <option value="Suspensión">Suspensión</option>
+                                <option value="Eléctricos">Eléctricos</option>
+                                <option value="Carrocería">Carrocería</option>
+                                <option value="Neumáticos">Neumáticos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-stock">Stock *</label>
+                            <input type="number" id="form-stock" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-emoji">Emoji</label>
+                            <input type="text" id="form-emoji" placeholder="🔧" value="🔧">
+                        </div>
+                        <div class="form-group">
+                            <label for="form-codigo">Código</label>
+                            <input type="text" id="form-codigo" placeholder="XX-2025-00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-descripcion">Descripción *</label>
+                        <textarea id="form-descripcion" rows="3" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-garantia">Garantía</label>
+                            <input type="text" id="form-garantia" placeholder="12 meses">
+                        </div>
+                        <div class="form-group">
+                            <label for="form-anio">Años Compatibles</label>
+                            <input type="text" id="form-anio" placeholder="2017-2020" value="2017-2020">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-guardar">💾 Guardar Producto</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL DE EDICIÓN
+         ========================================== -->
+    <div id="modal-editar" class="modal-edit">
+        <div class="modal-edit-contenido">
+            <div class="modal-edit-header">
+                <h2>✏️ Editar Producto</h2>
+                <button class="modal-edit-cerrar">&times;</button>
+            </div>
+            <form id="form-editar-producto" class="admin-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-nombre">Nombre *</label>
+                        <input type="text" id="edit-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-precio">Precio *</label>
+                        <input type="number" id="edit-precio" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-categoria">Categoría *</label>
+                        <select id="edit-categoria" required>
+                            <option value="Frenos">Frenos</option>
+                            <option value="Motor">Motor</option>
+                            <option value="Suspensión">Suspensión</option>
+                            <option value="Eléctricos">Eléctricos</option>
+                            <option value="Carrocería">Carrocería</option>
+                            <option value="Neumáticos">Neumáticos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-stock">Stock *</label>
+                        <input type="number" id="edit-stock" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-emoji">Emoji</label>
+                        <input type="text" id="edit-emoji" placeholder="🔧">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-codigo">Código</label>
+                        <input type="text" id="edit-codigo" placeholder="XX-2025-00">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-descripcion">Descripción *</label>
+                    <textarea id="edit-descripcion" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-garantia">Garantía</label>
+                        <input type="text" id="edit-garantia" placeholder="12 meses">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-anio">Años Compatibles</label>
+                        <input type="text" id="edit-anio" placeholder="2017-2020">
+                    </div>
+                </div>
+                <button type="submit" class="btn-guardar">💾 Actualizar Producto</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

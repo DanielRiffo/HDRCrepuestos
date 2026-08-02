@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDRCrepuestos - Repuestos Hyundai Grand i10</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    
+    <header class="header">
+        <h1>🔧 <span>HDRC</span>repuestos</h1>
+        <p class="slogan"><i>🇨🇱 Repuestos originales para Hyundai Grand i10 · 2017-2020</i></p>
+    </header>
+
+    <div class="barra-busqueda">
+        <select id="filtro-modelo">
+            <option value="">Todos los modelos</option>
+            <option value="grand-i10">Grand i10</option>
+        </select>
+        <select id="filtro-anio">
+            <option value="">Todos los años</option>
+            <option value="2017">2017</option>
+            <option value="2018">2018</option>
+            <option value="2019">2019</option>
+            <option value="2020">2020</option>
+        </select>
+        <select id="filtro-categoria">
+            <option value="">Todas las categorías</option>
+            <option value="Frenos">Frenos</option>
+            <option value="Motor">Motor</option>
+            <option value="Suspensión">Suspensión</option>
+            <option value="Eléctricos">Eléctricos</option>
+            <option value="Carrocería">Carrocería</option>
+            <option value="Neumáticos">Neumáticos</option>
+        </select>
+        <input type="text" id="filtro-texto" placeholder="🔍 Buscar por nombre...">
+        <button class="btn-buscar" id="btn-buscar">🔍 Buscar</button>
+    </div>
+
+    <div class="productos-container" id="productos-container">
+        <!-- Los repuestos se generan con JavaScript -->
+    </div>
+
+    <footer class="footer">
+        <p class="marca-footer">🔧 <span>HDRC</span>repuestos</p>
+        <p class="copy">© 2026 Tus repeustos para Hyundai Grand i10 · Chile</p>
+    </footer>
+
+    <!-- ==========================================
+         MODAL - Ventana emergente de detalle
+         ========================================== -->
+    <div id="modal-detalle" class="modal">
+        <div class="modal-contenido">
+            <span class="modal-cerrar">&times;</span>
+            <div id="modal-img-container" style="width: 100%; height: 280px; background: linear-gradient(135deg, #0a192f, #1a3a6b); display: flex; align-items: center; justify-content: center; font-size: 120px; color: #f97316; border-radius: 16px 16px 0 0;">
+                🔧
+            </div>
+            <div class="modal-info">
+                <h2 id="modal-titulo">Nombre del repuesto</h2>
+                <div class="modal-precio-container">
+                    <span class="modal-precio" id="modal-precio">$0</span>
+                    <span class="modal-precio-original" id="modal-precio-original">$0</span>
+                </div>
+                <p class="modal-compatibilidad" id="modal-compatibilidad">✅ Compatibilidad</p>
+                <p class="modal-descripcion" id="modal-descripcion">Descripción del repuesto</p>
+                <div class="modal-detalles-grid">
+                    <div class="modal-detalle-item">
+                        <span class="modal-detalle-label">📂 Categoría</span>
+                        <span id="modal-categoria">-</span>
+                    </div>
+                    <div class="modal-detalle-item">
+                        <span class="modal-detalle-label">🔢 Código</span>
+                        <span id="modal-codigo">-</span>
+                    </div>
+                    <div class="modal-detalle-item">
+                        <span class="modal-detalle-label">📦 Stock</span>
+                        <span id="modal-stock">-</span>
+                    </div>
+                    <div class="modal-detalle-item">
+                        <span class="modal-detalle-label">🏷️ Vendedor</span>
+                        <span id="modal-vendedor">-</span>
+                    </div>
+                    <div class="modal-detalle-item">
+                        <span class="modal-detalle-label">🛡️ Garantía</span>
+                        <span id="modal-garantia">-</span>
+                    </div>
+                </div>
+                <button id="btn-agregar-carrito" class="modal-btn-agregar">🛒 Agregar al carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         CARRITO DE COMPRAS - Panel lateral
+         ========================================== -->
+    <div id="carrito-overlay" class="carrito-overlay"></div>
+    
+    <div id="carrito-panel" class="carrito-panel">
+        <div class="carrito-header">
+            <h2>🛒 Mi Carrito</h2>
+            <button id="cerrar-carrito" class="carrito-cerrar">&times;</button>
+        </div>
+        
+        <div id="carrito-contenido" class="carrito-contenido">
+            <div class="carrito-vacio">
+                <div style="font-size: 60px; margin-bottom: 15px;">🛒</div>
+                <p>Tu carrito está vacío</p>
+                <p style="font-size: 14px; color: #999; margin-top: 10px;">Agrega repuestos desde el detalle</p>
+            </div>
+        </div>
+        
+        <div class="carrito-footer">
+            <div class="carrito-total">
+                <span>Total:</span>
+                <span id="carrito-total-precio">$0</span>
+            </div>
+            <button id="btn-finalizar-compra" class="carrito-btn-comprar" disabled>✅ Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- Botón flotante para abrir el carrito -->
+    <button id="btn-abrir-carrito" class="carrito-flotante">
+        🛒 <span id="carrito-contador" class="carrito-contador">0</span>
+    </button>
+    <script src="api.js"></script>   <!-- ← NUEVO: Conexión con backend -->
+    <script src="script.js"></script>
+</body>
+</html>
